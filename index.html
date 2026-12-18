@@ -108,10 +108,12 @@
     paintChapters(p);
   }
   function blit(img){
-    var cw=cv.width, ch=cv.height;
+    var cw=cv.width, ch=cv.height, p=progress();
     var s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight)*0.93;
     var w=img.naturalWidth*s, h=img.naturalHeight*s;
-    ctx.drawImage(img,(cw-w)/2,(ch-h)/2+Math.round(ch*0.055),w,h);
+    // the stopper rises off the neck; ease the whole frame down so it stays on screen
+    var lift = p<0.10?0 : p<0.52 ? (function(t){return t*t*(3-2*t);})((p-0.10)/0.42) : p<0.86 ? 1 : 1-(function(t){return t*t*(3-2*t);})((p-0.86)/0.14);
+    ctx.drawImage(img,(cw-w)/2,(ch-h)/2+Math.round(ch*(0.050+0.075*lift)),w,h);
   }
   function progress(){
     var r=pin.getBoundingClientRect(), total=pin.offsetHeight-window.innerHeight;
