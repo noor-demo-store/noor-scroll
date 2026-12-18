@@ -3,44 +3,150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NOOR — Aurora</title>
-<meta name="description" content="Aurora, an eau de parfum in three chapters.">
-<link rel="stylesheet" href="style.css?v=2">
+<title>NOOR — Aurora, an eau de parfum in three chapters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#f4f1ea;--dim:#b9b2a6;--bg:#0a0a0b;--gold:#c9a86a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+  nav{position:fixed;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;
+      padding:20px 22px;z-index:20;mix-blend-mode:difference}
+  .mark{font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.42em;text-transform:uppercase}
+  .order{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);text-decoration:none;
+         border-bottom:1px solid rgba(244,241,234,.5);padding-bottom:3px}
+  .hero{position:relative;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:saturate(1.02)}
+  .hero .scrim{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%)}
+  .hero .inner{position:relative;text-align:center;padding:0 24px}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,13vw,104px);letter-spacing:.14em;line-height:1}
+  .hero p{margin-top:18px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);line-height:2}
+  .cue{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(244,241,234,.55)}
+  .pin{position:relative;height:460vh}
+  .stage{position:sticky;top:0;height:100svh;overflow:hidden}
+  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .vig{position:absolute;inset:0;pointer-events:none;
+       background:radial-gradient(110% 75% at 50% 42%,rgba(0,0,0,0) 38%,rgba(0,0,0,.62) 100%)}
+  .chapters{position:absolute;inset:0;pointer-events:none}
+  .ch{position:absolute;left:0;right:0;bottom:0;padding:0 26px 62px;opacity:0;transition:opacity .18s linear;
+      background:linear-gradient(to top,rgba(6,6,7,.86) 0%,rgba(6,6,7,.55) 45%,rgba(6,6,7,0) 100%);padding-top:120px}
+  .ch .num{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.4em;color:var(--gold)}
+  .ch h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,8.5vw,52px);letter-spacing:.06em;margin:6px 0 12px}
+  .ch p{font-size:13.5px;line-height:1.85;letter-spacing:.05em;color:#ddd6ca;max-width:34ch}
+  .close{position:relative;padding:96px 26px 120px;text-align:center;
+         background:radial-gradient(90% 70% at 50% 0%,#131316 0%,#0a0a0b 70%)}
+  .close h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,11vw,72px);letter-spacing:.12em}
+  .close p{margin:16px auto 34px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);line-height:2;max-width:32ch}
+  .btns{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto}
+  .btn{display:block;padding:17px 22px;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;
+       border:1px solid rgba(201,168,106,.55);color:var(--ink)}
+  .btn.p{background:var(--gold);color:#14110c;border-color:var(--gold);font-weight:400}
+  .foot{padding:0 26px 46px;text-align:center;font-size:10px;letter-spacing:.16em;color:#6d675d;line-height:1.9}
+  .load{position:fixed;left:0;right:0;top:0;height:2px;background:rgba(201,168,106,.9);transform-origin:0 50%;
+        transform:scaleX(0);z-index:30;transition:transform .2s linear}
+  @media(min-width:820px){
+    .ch{bottom:12%;left:6%;right:auto;max-width:420px;background:none;padding:0}
+    .chapters{background:linear-gradient(to right,rgba(6,6,7,.7) 0%,rgba(6,6,7,0) 55%)}
+  }
+</style>
 </head>
 <body>
-<header class="bar"><span class="brand">NOOR</span><a class="order" href="#order">Order</a></header>
-<div class="progress"><i></i><i></i><i></i></div>
+<div class="load" id="load"></div>
+<nav><span class="mark">Noor</span><a class="order" href="https://wa.me/201092869837?text=Hello%20NOOR%2C%20I%20would%20like%20to%20order%20Aurora%20%E2%80%94%2050%20ml%20eau%20de%20parfum." target="_blank" rel="noopener">Order</a></nav>
 
-<main id="story">
-  <div class="sticky">
-    <div class="glow"></div>
-    <div class="bottle" id="bottle"><img src="bottle.webp" alt="Aurora eau de parfum, a square glass flacon with a gold ball stopper" width="1200" height="1200"></div>
-    <div class="bots" id="bots">
-      <img class="bot b1" src="kiwi-half.webp" alt="">
-      <img class="bot b2" src="navel-orange.webp" alt="">
-      <img class="bot b3" src="red-strawberry.webp" alt="">
-      <img class="bot b4" src="yellow-lemon.webp" alt="">
-      <img class="bot b5" src="watermelon-slice.webp" alt="">
-    </div>
-    <div class="cap">
-      <div class="chapter" id="ch0"><span class="num">I</span><h1>Top</h1><p>Orange blossom, lemon peel, a cold green opening.</p></div>
-      <div class="chapter" id="ch1"><span class="num">II</span><h2>Heart</h2><p>Kiwi and wild strawberry, wet and bright.</p></div>
-      <div class="chapter" id="ch2"><span class="num">III</span><h3>Base</h3><p>White flowers over warm musk, left on the skin.</p></div>
-    </div>
-    <div class="hint" id="hint">Scroll</div>
+<header class="hero">
+  <img id="poster" src="frames/f000.webp" alt="Aurora by NOOR, glass flacon with gold stopper" fetchpriority="high">
+  <div class="scrim"></div>
+  <div class="inner">
+    <h1>Aurora</h1>
+    <p>An eau de parfum in three chapters.<br>Scroll to open the bottle.</p>
   </div>
-</main>
+  <div class="cue">Scroll</div>
+</header>
 
-<section class="outro" id="order">
-  <h2>Aurora</h2>
-  <p class="price">50 ml · Eau de parfum</p>
-  <p class="lede">One bottle, three chapters.</p>
-  <div class="cta">
-    <a class="btn" id="wa" href="#">Order on WhatsApp</a>
-    <a class="btn ghost" href="https://noor-demo-store.github.io/noor-store/">See the store</a>
+<section class="pin" id="pin">
+  <div class="stage">
+    <canvas id="cv"></canvas>
+    <div class="vig"></div>
+    <div class="chapters">
+      <div class="ch" id="c1"><div class="num">I</div><h2>Top</h2><p>Orange blossom, lemon peel, a cold green opening.</p></div>
+      <div class="ch" id="c2"><div class="num">II</div><h2>Heart</h2><p>Kiwi and wild strawberry, wet and bright.</p></div>
+      <div class="ch" id="c3"><div class="num">III</div><h2>Base</h2><p>White flowers over warm musk, left on the skin.</p></div>
+    </div>
   </div>
-  <p class="fine">Demo. Nothing is charged. The button opens WhatsApp with the order written out.</p>
 </section>
-<script src="app.js?v=2"></script>
+
+<section class="close">
+  <h2>Aurora</h2>
+  <p>50 ml eau de parfum.<br>One bottle, three chapters.</p>
+  <div class="btns">
+    <a class="btn p" href="https://wa.me/201092869837?text=Hello%20NOOR%2C%20I%20would%20like%20to%20order%20Aurora%20%E2%80%94%2050%20ml%20eau%20de%20parfum." target="_blank" rel="noopener">Order on WhatsApp</a>
+    <a class="btn" href="https://noor-demo-store.github.io/noor-store/" target="_blank" rel="noopener">See the store</a>
+  </div>
+</section>
+<p class="foot">Demo build. The bottle is rendered in Blender; NOOR and Aurora are invented for this demo, not a real brand.</p>
+
+<script>
+(function(){
+  var N=96, frames=new Array(N), cv=document.getElementById('cv'), ctx=cv.getContext('2d',{alpha:false});
+  var pin=document.getElementById('pin'), load=document.getElementById('load');
+  var chs=[document.getElementById('c1'),document.getElementById('c2'),document.getElementById('c3')];
+  var loaded=0, dpr=Math.min(window.devicePixelRatio||1,2);
+
+  function fit(){
+    var w=cv.clientWidth, h=cv.clientHeight;
+    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+    draw();
+  }
+  function draw(){
+    var p=progress(), i=Math.min(N-1,Math.round(p*(N-1)));
+    for(var k=i;k>=0;k--){ if(frames[k]&&frames[k].complete&&frames[k].naturalWidth){ blit(frames[k]); break; } }
+    paintChapters(p);
+  }
+  function blit(img){
+    var cw=cv.width, ch=cv.height, s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight);
+    var w=img.naturalWidth*s, h=img.naturalHeight*s;
+    ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
+  }
+  function progress(){
+    var r=pin.getBoundingClientRect(), total=pin.offsetHeight-window.innerHeight;
+    return Math.max(0,Math.min(1,-r.top/Math.max(1,total)));
+  }
+  function paintChapters(p){
+    var ranges=[[0.03,0.30],[0.34,0.62],[0.66,0.95]];
+    for(var i=0;i<3;i++){
+      var a=ranges[i][0], b=ranges[i][1], o=0;
+      if(p>=a&&p<=b){ var e=Math.min((p-a)/0.06,(b-p)/0.06,1); o=Math.max(0,Math.min(1,e)); }
+      chs[i].style.opacity=o.toFixed(3);
+    }
+  }
+  function loadFrame(i){
+    if(frames[i]) return;
+    var im=new Image(); im.decoding='async';
+    im.onload=function(){ loaded++; load.style.transform='scaleX('+(loaded/N)+')'; if(loaded===N) load.style.opacity=0;
+      var p=progress(), cur=Math.round(p*(N-1)); if(Math.abs(i-cur)<3) draw(); };
+    im.src='frames/f'+String(i).padStart(3,'0')+'.webp';
+    frames[i]=im;
+  }
+  // first frame now, the rest streamed in order after the first paint
+  loadFrame(0);
+  window.addEventListener('load',function(){
+    requestAnimationFrame(function(){
+      var i=1;
+      (function next(){
+        if(i>=N) return;
+        loadFrame(i++);
+        setTimeout(next, 45);
+      })();
+    });
+  });
+  window.addEventListener('scroll',function(){ requestAnimationFrame(draw); },{passive:true});
+  window.addEventListener('resize',function(){ dpr=Math.min(window.devicePixelRatio||1,2); fit(); },{passive:true});
+  fit();
+})();
+</script>
 </body>
 </html>
