@@ -233,14 +233,19 @@
   }
   function kick(){ if(!running){ running=true; last=0; requestAnimationFrame(anim); } }
 
+  var pos=0, cpos=0, primed=false;
   function draw(){
-    var p=docP(), x=p*(N-1), i=Math.floor(x), f=x-i;
+    var tgt=docP();
+    if(!primed){ pos=tgt; cpos=pinP(); primed=true; }
+    pos += (tgt-pos)*0.14; if(Math.abs(tgt-pos)<0.0004) pos=tgt;   // eased: follows the scroll with a little lag and settles
+    var cpT=pinP(); cpos += (cpT-cpos)*0.14; if(Math.abs(cpT-cpos)<0.0004) cpos=cpT;
+    var p=pos, x=p*(N-1), i=Math.floor(x), f=x-i;
     var a=near(i,-1), b=near(Math.min(N-1,i+1),1);
     // one paint per animation frame: fill, then frame, then the next frame faded in over it
     ctx.globalAlpha=1; ctx.fillStyle=BG; ctx.fillRect(0,0,cv.width,cv.height);
     if(a) blit(a,1);
     if(b && f>0.01) blit(b,f);
-    var cp=pinP(), ranges=[[0.02,0.34],[0.32,0.64],[0.62,0.97]];
+    var cp=cpos, ranges=[[0.02,0.34],[0.32,0.64],[0.62,0.97]];
     for(var j=0;j<3;j++){
       var lo=ranges[j][0], hi=ranges[j][1], o=0;
       if(cp>=lo&&cp<=hi){ o=Math.max(0,Math.min(1,Math.min((cp-lo)/0.05,(hi-cp)/0.05))); }
@@ -270,7 +275,7 @@
   var need=false, painting=false;
   function paint(ts){
     if(need){ need=false; draw(); }
-    if(need || running || liftAt(pinP())>0.05){ requestAnimationFrame(paint); }
+    if(need || running || Math.abs(docP()-pos)>0.0004 || liftAt(pinP())>0.05){ requestAnimationFrame(paint); }
     else { painting=false; }
   }
   function wake(){ need=true; if(!painting){ painting=true; requestAnimationFrame(paint); } }
