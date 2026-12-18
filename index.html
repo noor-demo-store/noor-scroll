@@ -305,6 +305,7 @@
     });
   }
   function placeBots(cp){
+    if(!botEls || !botEls.length) return;
     var vw=window.innerWidth, vh=window.innerHeight;
     var emerge=Math.max(0,Math.min(1,(cp-0.16)/0.30)); emerge=emerge*emerge*(3-2*emerge);
     var cx=vw*0.5, cy=vh*0.46, base=vh*0.20;
