@@ -127,21 +127,21 @@
   <h2 class="sec">The collection</h2>
   <p class="secsub">Three eaux de parfum, 50 ml each</p>
   <div class="grid">
-    <article class="card">
+    <article class="card" data-prod="aurora">
       <div class="thumb"><img src="products/aurora.webp" alt="Aurora, amber eau de parfum" loading="lazy"></div>
       <h3>Aurora</h3>
       <p class="note">Green floral<br>Orange blossom, kiwi, white flowers</p>
       <p class="price">$56.00</p>
       <button class="btn p add" data-p="aurora">Add to basket</button>
     </article>
-    <article class="card">
+    <article class="card" data-prod="solaire">
       <div class="thumb"><img src="products/solaire.webp" alt="Solaire, golden eau de parfum" loading="lazy"></div>
       <h3>Solaire</h3>
       <p class="note">Warm amber<br>Bergamot, jasmine, amber</p>
       <p class="price">$56.00</p>
       <button class="btn p add" data-p="solaire">Add to basket</button>
     </article>
-    <article class="card">
+    <article class="card" data-prod="nuit">
       <div class="thumb"><img src="products/nuit.webp" alt="Nuit, deep plum eau de parfum" loading="lazy"></div>
       <h3>Nuit</h3>
       <p class="note">Dark rose<br>Pink pepper, rose, oud</p>
@@ -171,7 +171,7 @@
 
 <script>
 (function(){
-  var N=48, frames=new Array(N), cv=document.getElementById('cv'), ctx=cv.getContext('2d',{alpha:false});
+  var N=48, seqDir='frames/', seqProd='aurora', frames=new Array(N), cv=document.getElementById('cv'), ctx=cv.getContext('2d',{alpha:false});
   var fx=document.getElementById('fx'), fxc=fx.getContext('2d');
   var pin=document.getElementById('pin'), load=document.getElementById('load');
   var chs=[document.getElementById('c1'),document.getElementById('c2'),document.getElementById('c3')];
@@ -238,12 +238,29 @@
   function kick(){ if(!running){ running=true; last=0; requestAnimationFrame(anim); } }
 
   var pos=0, cpos=0, primed=false;
+  function activeProduct(){
+    var cards=document.querySelectorAll('.card');
+    if(!cards.length) return {name:'aurora',p:pos,inColl:false};
+    var mid=window.scrollY+window.innerHeight*0.5, best=null, bestD=1e9, inColl=false;
+    for(var i=0;i<cards.length;i++){
+      var r=cards[i].getBoundingClientRect(), top=r.top+window.scrollY, h=r.height;
+      if(top < window.scrollY+window.innerHeight && top+h > window.scrollY) inColl=true;
+      var c=top+h*0.5, d=Math.abs(c-mid);
+      if(d<bestD){ bestD=d; best={name:cards[i].getAttribute('data-prod')||'aurora', top:top, h:h}; }
+    }
+    if(!best) return {name:'aurora',p:pos,inColl:false};
+    var p=Math.max(0,Math.min(1,(mid-best.top)/(best.h*1.1)));
+    return {name:best.name,p:p,inColl:inColl};
+  }
   function draw(){
     var tgt=docP();
     if(!primed){ pos=tgt; cpos=pinP(); primed=true; }
     pos += (tgt-pos)*0.14; if(Math.abs(tgt-pos)<0.0004) pos=tgt;   // eased: follows the scroll with a little lag and settles
     var cpT=pinP(); cpos += (cpT-cpos)*0.14; if(Math.abs(cpT-cpos)<0.0004) cpos=cpT;
-    var p=pos, x=p*(N-1), i=Math.floor(x), f=x-i;
+    var act=activeProduct();
+    if(act.name!==seqProd){ seqProd=act.name; loadSeq(seqProd); if(typeof setBots==='function') setBots(seqProd); }
+    var p = act.inColl ? act.p : pos;
+    var x=p*(N-1), i=Math.floor(x), f=x-i;
     var a=near(i,-1), b=near(Math.min(N-1,i+1),1);
     // one paint per animation frame: fill, then frame, then the next frame faded in over it
     ctx.globalAlpha=1; ctx.fillStyle=BG; ctx.fillRect(0,0,cv.width,cv.height);
@@ -267,8 +284,14 @@
       if(loaded===N) load.style.opacity=0;
       need=true; wake();
     };
-    im.src='frames/f'+String(i).padStart(3,'0')+'.webp';
+    im.src=seqDir+'f'+String(i).padStart(3,'0')+'.webp';
     frames[i]=im;
+  }
+  function loadSeq(name){
+    var dir = name==='aurora' ? 'frames/' : 'frames/'+name+'/';
+    if(dir===seqDir && frames[0]) return;
+    seqDir=dir; frames=new Array(N); loaded=0; load.style.transform='scaleX(0)'; load.style.opacity=1;
+    for(var k=0;k<N;k++) loadFrame(k);
   }
   loadFrame(0);
   window.addEventListener('load',function(){
