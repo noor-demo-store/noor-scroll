@@ -290,9 +290,9 @@
 
   // ---- basket ----
   var BOT={
-    aurora:[['orange',22,1.05,1],['kiwi',300,0.85,0.62],['blossom',150,1.10,0.86],['blossom',244,0.78,0.45],['orange',84,0.66,0.30],['kiwi',332,1.20,0.52]],
-    solaire:[['lemon',18,0.98,1],['blossom',160,1.02,0.78],['orange',292,0.72,0.55],['lemon',236,0.66,0.38],['blossom',96,0.60,0.34]],
-    nuit:[['rose',24,1.0,1],['berries',300,0.78,0.62],['rose',150,1.08,0.72],['berries',248,0.62,0.40],['rose',86,0.58,0.32]]
+    aurora:[['orange',22,1.05,1],['blossom',158,1.02,0.85],['orange',205,1.15,0.58],['kiwi',338,1.0,0.55],['blossom',48,1.25,0.34],['kiwi',312,1.22,0.40]],
+    solaire:[['lemon',20,1.05,1],['bergamot',160,1.02,0.82],['lemon',205,1.15,0.56],['bergamot',340,1.0,0.52],['lemon',48,1.25,0.34]],
+    nuit:[['rose',20,1.05,1],['blackberry',160,1.02,0.82],['rose',202,1.15,0.56],['blackberry',340,1.0,0.52],['rose',48,1.25,0.34]]
   };
   var botsEl=document.getElementById('bots'), botEls=[], curProd='aurora';
   function setBots(name){
@@ -308,16 +308,17 @@
     if(!botEls || !botEls.length) return;
     var vw=window.innerWidth, vh=window.innerHeight;
     var emerge=Math.max(0,Math.min(1,(cp-0.08)/0.16)); emerge=emerge*emerge*(3-2*emerge);
-    var cx=vw*0.5, cy=vh*0.46, base=vh*0.20;
+    var cx=vw*0.5, cy=vh*0.47, base=vh*0.17;
     botEls.forEach(function(b,i){
-      var a=b.ang+cp*1.9+i*0.05;
-      var r=b.rad*vh*0.40*emerge;
-      var x=cx+Math.cos(a)*r*0.95-base/2;
-      var y=cy+Math.sin(a)*r*0.55-vh*0.05*emerge-base/2;
-      var sc=(0.55+b.depth*0.85)*(0.25+0.75*emerge);
-      var op=(0.30+b.depth*0.62)*emerge;
+      var a=b.ang+cp*1.15+i*0.03;
+      var rx=b.rad*vw*0.30*emerge, ry=b.rad*vh*0.24*emerge;
+      var w=base*(0.72+b.depth*0.58);
+      var x=cx+Math.cos(a)*rx-w/2;
+      var y=cy+Math.sin(a)*ry-w*0.4;
+      var sc=0.9+b.depth*0.25;
+      var op=(0.32+b.depth*0.62)*emerge;
       var bl=(1-b.depth)*1.8;
-      b.el.style.width=(base*(0.7+b.depth*0.5))+'px';
+      b.el.style.width=w.toFixed(1)+'px';
       b.el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
       b.el.style.opacity=op.toFixed(3);
       b.el.style.filter=bl>0.2?('blur('+bl.toFixed(1)+'px)'):'none';
