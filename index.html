@@ -10,75 +10,68 @@
 <style>
   :root{--ink:#f4f1ea;--dim:#b9b2a6;--bg:#0a0a0b;--gold:#c9a86a}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:auto}
-  body{background:var(--bg);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
-  .serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+  html,body{background:var(--bg)}
+  body{color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  /* the only place the bottle is drawn: fixed, full-bleed, no frame */
+  .bg{position:fixed;inset:0;z-index:0;background:#111113;transition:opacity .25s linear}
+  #cv{display:block;width:100%;height:100%}
+  .vig{position:fixed;inset:0;z-index:1;pointer-events:none;
+       background:radial-gradient(120% 78% at 50% 42%,rgba(0,0,0,0) 42%,rgba(0,0,0,.55) 100%)}
   nav{position:fixed;inset:0 0 auto 0;display:flex;align-items:center;justify-content:space-between;
-      padding:20px 22px;z-index:20;mix-blend-mode:difference}
-  .mark{font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:.42em;text-transform:uppercase}
+      padding:22px 22px;z-index:20;mix-blend-mode:difference}
+  .mark{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.42em;text-transform:uppercase}
   .order{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);text-decoration:none;
          border-bottom:1px solid rgba(244,241,234,.5);padding-bottom:3px}
-  .hero{position:relative;height:100svh;min-height:560px;display:grid;grid-template-rows:auto 1fr;overflow:hidden;background:#101012}
-  .hero img{position:absolute;left:0;right:0;bottom:0;top:auto;width:100%;height:76svh;object-fit:contain;object-position:50% 100%;background:radial-gradient(120% 90% at 50% 30%,#232326 0%,#0e0e10 70%)}
-  .hero .scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(6,6,7,.88) 0%,rgba(6,6,7,.55) 22%,rgba(6,6,7,0) 40%)}
-  .hero .inner{position:relative;text-align:center;padding:11vh 22px 0;align-self:start;z-index:2}
-  .hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(46px,13vw,104px);letter-spacing:.14em;line-height:1}
-  .hero p{margin-top:16px;font-size:10.5px;letter-spacing:.17em;max-width:310px;margin-left:auto;margin-right:auto;text-transform:uppercase;color:var(--dim);line-height:2}
-  .cue{position:absolute;bottom:20px;z-index:3;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:rgba(244,241,234,.55)}
-  .pin{position:relative;height:460vh}
-  .stage{position:sticky;top:0;height:100svh;overflow:hidden}
-  canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .stage:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(to bottom,#0a0a0b 0%,rgba(10,10,11,.55) 4%,rgba(10,10,11,0) 11%,rgba(10,10,11,0) 88%,rgba(10,10,11,.6) 96%,#0a0a0b 100%)}
-  .vig{position:absolute;inset:0;pointer-events:none;
-       background:radial-gradient(110% 75% at 50% 42%,rgba(0,0,0,0) 38%,rgba(0,0,0,.62) 100%)}
-  .chapters{position:absolute;inset:0;pointer-events:none;z-index:2}
-  .ch{position:absolute;left:0;right:0;bottom:0;padding:0 26px 62px;opacity:0;transition:opacity .18s linear;
-      background:linear-gradient(to top,rgba(6,6,7,.86) 0%,rgba(6,6,7,.55) 45%,rgba(6,6,7,0) 100%);padding-top:120px}
-  .ch .num{font-family:'Cormorant Garamond',serif;font-size:15px;letter-spacing:.4em;color:var(--gold)}
-  .ch h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,8.5vw,52px);letter-spacing:.06em;margin:6px 0 12px}
-  .ch p{font-size:13.5px;line-height:1.85;letter-spacing:.05em;color:#ddd6ca;max-width:34ch}
-  .close{position:relative;padding:96px 26px 120px;text-align:center;
-         background:radial-gradient(90% 70% at 50% 0%,#131316 0%,#0a0a0b 70%)}
-  .close h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,11vw,72px);letter-spacing:.12em}
-  .close p{margin:16px auto 34px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);line-height:2;max-width:32ch}
+  .hero{position:relative;z-index:2;height:100svh;min-height:520px;display:flex;flex-direction:column;
+        align-items:center;padding:calc(74px + 5vh) 24px 0;text-align:center;pointer-events:none}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(40px,11.5vw,86px);letter-spacing:.14em;line-height:1}
+  .hero p{margin-top:16px;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--dim);line-height:2.1;max-width:300px}
+  .cue{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:9.5px;letter-spacing:.34em;
+       text-transform:uppercase;color:rgba(244,241,234,.5)}
+  .pin{position:relative;z-index:1;height:440vh;pointer-events:none}
+  .chapters{position:fixed;inset:0;z-index:3;pointer-events:none}
+  .ch{position:absolute;left:0;right:0;bottom:0;padding:0 24px 58px;opacity:0;
+      background:linear-gradient(to top,rgba(6,6,7,.9) 0%,rgba(6,6,7,.6) 42%,rgba(6,6,7,0) 100%);padding-top:110px}
+  .ch .num{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.4em;color:var(--gold)}
+  .ch h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(28px,8vw,46px);letter-spacing:.06em;margin:6px 0 10px}
+  .ch p{font-size:13px;line-height:1.8;letter-spacing:.05em;color:#ddd6ca;max-width:32ch}
+  .close{position:relative;z-index:4;background:var(--bg);padding:92px 24px 110px;text-align:center}
+  .close h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(38px,10.5vw,66px);letter-spacing:.12em}
+  .close p{margin:14px auto 32px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);line-height:2;max-width:30ch}
   .btns{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto}
   .btn{display:block;padding:17px 22px;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;
        border:1px solid rgba(201,168,106,.55);color:var(--ink)}
   .btn.p{background:var(--gold);color:#14110c;border-color:var(--gold);font-weight:400}
-  .foot{padding:0 26px 46px;text-align:center;font-size:10px;letter-spacing:.16em;color:#6d675d;line-height:1.9}
+  .foot{position:relative;z-index:4;background:var(--bg);padding:0 24px 44px;text-align:center;font-size:10px;
+        letter-spacing:.16em;color:#6d675d;line-height:1.9}
   .load{position:fixed;left:0;right:0;top:0;height:2px;background:rgba(201,168,106,.9);transform-origin:0 50%;
         transform:scaleX(0);z-index:30;transition:transform .2s linear}
   @media(min-width:820px){
-    .ch{bottom:12%;left:6%;right:auto;max-width:420px;background:none;padding:0}
-    .chapters{background:linear-gradient(to right,rgba(6,6,7,.7) 0%,rgba(6,6,7,0) 55%)}
+    .ch{bottom:14%;left:7%;right:auto;max-width:420px;background:none;padding:0}
+    .chapters{background:linear-gradient(to right,rgba(6,6,7,.72) 0%,rgba(6,6,7,0) 52%)}
+    .hero{padding-top:calc(84px + 8vh)}
   }
 </style>
 </head>
 <body>
 <div class="load" id="load"></div>
+<div class="bg" id="bg"><canvas id="cv"></canvas></div>
+<div class="vig"></div>
 <nav><span class="mark">Noor</span><a class="order" href="https://wa.me/201092869837?text=Hello%20NOOR%2C%20I%20would%20like%20to%20order%20Aurora%20%E2%80%94%2050%20ml%20eau%20de%20parfum." target="_blank" rel="noopener">Order</a></nav>
 
 <header class="hero">
-  <img id="poster" src="frames/f000.webp" alt="Aurora by NOOR, glass flacon with gold stopper" fetchpriority="high">
-  <div class="scrim"></div>
-  <div class="inner">
-    <h1>Aurora</h1>
-    <p>An eau de parfum in three chapters.<br>Scroll to open the bottle.</p>
-  </div>
+  <h1>Aurora</h1>
+  <p>An eau de parfum in three chapters.<br>Scroll to open the bottle.</p>
   <div class="cue">Scroll</div>
 </header>
 
-<section class="pin" id="pin">
-  <div class="stage">
-    <canvas id="cv"></canvas>
-    <div class="vig"></div>
-    <div class="chapters">
-      <div class="ch" id="c1"><div class="num">I</div><h2>Top</h2><p>Orange blossom, lemon peel, a cold green opening.</p></div>
-      <div class="ch" id="c2"><div class="num">II</div><h2>Heart</h2><p>Kiwi and wild strawberry, wet and bright.</p></div>
-      <div class="ch" id="c3"><div class="num">III</div><h2>Base</h2><p>White flowers over warm musk, left on the skin.</p></div>
-    </div>
-  </div>
-</section>
+<section class="pin" id="pin"></section>
+
+<div class="chapters">
+  <div class="ch" id="c1"><div class="num">I</div><h2>Top</h2><p>Orange blossom, lemon peel, a cold green opening.</p></div>
+  <div class="ch" id="c2"><div class="num">II</div><h2>Heart</h2><p>Kiwi and wild strawberry, wet and bright.</p></div>
+  <div class="ch" id="c3"><div class="num">III</div><h2>Base</h2><p>White flowers over warm musk, left on the skin.</p></div>
+</div>
 
 <section class="close">
   <h2>Aurora</h2>
@@ -93,63 +86,71 @@
 <script>
 (function(){
   var N=96, frames=new Array(N), cv=document.getElementById('cv'), ctx=cv.getContext('2d',{alpha:false});
-  var pin=document.getElementById('pin'), load=document.getElementById('load');
+  var pin=document.getElementById('pin'), load=document.getElementById('load'), bg=document.getElementById('bg');
   var chs=[document.getElementById('c1'),document.getElementById('c2'),document.getElementById('c3')];
-  var loaded=0, dpr=Math.min(window.devicePixelRatio||1,2);
+  var loaded=0, dpr=Math.min(window.devicePixelRatio||1,2), cur=-1;
 
-  function fit(){
-    var w=cv.clientWidth, h=cv.clientHeight;
-    cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
-    draw();
+  function size(){
+    cv.width=Math.round(cv.clientWidth*dpr); cv.height=Math.round(cv.clientHeight*dpr); cur=-1; draw();
   }
-  function draw(){
-    var p=progress(), i=Math.min(N-1,Math.round(p*(N-1)));
-    for(var k=i;k>=0;k--){ if(frames[k]&&frames[k].complete&&frames[k].naturalWidth){ blit(frames[k]); break; } }
-    paintChapters(p);
+  function progress(){
+    var total=pin.offsetHeight-window.innerHeight;
+    var y=window.scrollY-(pin.offsetTop||0);
+    return Math.max(0,Math.min(1,y/Math.max(1,total)));
+  }
+  function ease(t){return t*t*(3-2*t);}
+  function liftAt(p){
+    if(p<0.10) return 0;
+    if(p<0.52) return ease((p-0.10)/0.42);
+    if(p<0.86) return 1;
+    return 1-ease((p-0.86)/0.14);
   }
   function blit(img){
     var cw=cv.width, ch=cv.height, p=progress();
-    var s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight)*0.93;
+    var s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight)*1.10;   // overscan: no visible edge anywhere
     var w=img.naturalWidth*s, h=img.naturalHeight*s;
-    // the stopper rises off the neck; ease the whole frame down so it stays on screen
-    var lift = p<0.10?0 : p<0.52 ? (function(t){return t*t*(3-2*t);})((p-0.10)/0.42) : p<0.86 ? 1 : 1-(function(t){return t*t*(3-2*t);})((p-0.86)/0.14);
-    ctx.drawImage(img,(cw-w)/2,(ch-h)/2+Math.round(ch*(0.050+0.075*lift)),w,h);
+    var off=ch*(0.015+0.075*liftAt(p));                                // ease down as the stopper rises
+    ctx.drawImage(img,(cw-w)/2,(ch-h)/2+off,w,h);
   }
-  function progress(){
-    var r=pin.getBoundingClientRect(), total=pin.offsetHeight-window.innerHeight;
-    return Math.max(0,Math.min(1,-r.top/Math.max(1,total)));
-  }
-  function paintChapters(p){
-    var ranges=[[0.02,0.34],[0.32,0.64],[0.62,0.97]];
-    for(var i=0;i<3;i++){
-      var a=ranges[i][0], b=ranges[i][1], o=0;
-      if(p>=a&&p<=b){ var e=Math.min((p-a)/0.05,(b-p)/0.05,1); o=Math.max(0,Math.min(1,e)); }
-      chs[i].style.opacity=o.toFixed(3);
+  function draw(){
+    var p=progress(), i=Math.min(N-1,Math.round(p*(N-1)));
+    for(var k=i;k>=0;k--){
+      if(frames[k]&&frames[k].complete&&frames[k].naturalWidth){ blit(frames[k]); cur=k; break; }
     }
+    // chapters
+    var ranges=[[0.02,0.34],[0.32,0.64],[0.62,0.97]];
+    for(var j=0;j<3;j++){
+      var a=ranges[j][0], b=ranges[j][1], o=0;
+      if(p>=a&&p<=b){ o=Math.max(0,Math.min(1,Math.min((p-a)/0.05,(b-p)/0.05))); }
+      chs[j].style.opacity=o.toFixed(3);
+    }
+    // canvas leaves with the pinned section
+    var end=pin.offsetTop+pin.offsetHeight-window.innerHeight*0.55;
+    bg.style.opacity = window.scrollY>end ? 0 : 1;
   }
   function loadFrame(i){
     if(frames[i]) return;
     var im=new Image(); im.decoding='async';
-    im.onload=function(){ loaded++; load.style.transform='scaleX('+(loaded/N)+')'; if(loaded===N) load.style.opacity=0;
-      var p=progress(), cur=Math.round(p*(N-1)); if(Math.abs(i-cur)<3) draw(); };
+    im.onload=function(){
+      loaded++; load.style.transform='scaleX('+(loaded/N)+')';
+      if(loaded===N) load.style.opacity=0;
+      var p=progress(), c=Math.round(p*(N-1));
+      if(Math.abs(i-c)<2) draw();
+    };
     im.src='frames/f'+String(i).padStart(3,'0')+'.webp';
     frames[i]=im;
   }
-  // first frame now, the rest streamed in order after the first paint
   loadFrame(0);
   window.addEventListener('load',function(){
     requestAnimationFrame(function(){
       var i=1;
-      (function next(){
-        if(i>=N) return;
-        loadFrame(i++);
-        setTimeout(next, 45);
-      })();
+      (function next(){ if(i>=N) return; loadFrame(i++); setTimeout(next,40); })();
     });
   });
-  window.addEventListener('scroll',function(){ requestAnimationFrame(draw); },{passive:true});
-  window.addEventListener('resize',function(){ dpr=Math.min(window.devicePixelRatio||1,2); fit(); },{passive:true});
-  fit();
+  var tick=false;
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; draw(); }); } },{passive:true});
+  window.addEventListener('resize',function(){ dpr=Math.min(window.devicePixelRatio||1,2); size(); },{passive:true});
+  size();
 })();
 </script>
 </body>
