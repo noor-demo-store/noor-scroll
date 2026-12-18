@@ -13,7 +13,7 @@
   html,body{background:var(--bg)}
   body{color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   /* the only place the bottle is drawn: fixed, full-bleed, no frame */
-  .bg{position:fixed;inset:0;z-index:0;background:#111113;transition:opacity .25s linear}
+  .bg{position:fixed;inset:0;z-index:0;background:#141416}
   #cv{display:block;width:100%;height:100%}
   #fx{position:fixed;inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
   .vig{position:fixed;inset:0;z-index:1;pointer-events:none;
@@ -196,21 +196,11 @@
   }
   // the frame keeps headroom for the copy; the page's black continues from the frame's own top colour,
   // so there is no rectangle and no seam
-  var tops=new Array(N);
-  function sampleTop(im,i){
-    try{
-      var c=document.createElement('canvas'); c.width=c.height=1;
-      var g=c.getContext('2d'); g.drawImage(im,0,0,1,1);
-      var d=g.getImageData(0,0,1,1).data; tops[i]=d[0]+','+d[1]+','+d[2];
-    }catch(e){ tops[i]='20,20,22'; }
-  }
-  function blit(img,alpha,i){
+  var BG='#141416';   // one fixed colour, identical on every frame
+  function blit(img,alpha){
     var cw=cv.width, ch=cv.height;
     var h=ch*0.84, s=h/img.naturalHeight, w=img.naturalWidth*s;
     var y=ch-h;
-    ctx.globalAlpha=1;
-    ctx.fillStyle='rgb('+(tops[i]||'20,20,22')+')';
-    ctx.fillRect(0,0,cw,ch);
     ctx.globalAlpha=alpha;
     ctx.drawImage(img,(cw-w)/2,y,w,h);
     ctx.globalAlpha=1;
@@ -248,8 +238,10 @@
   function draw(){
     var p=docP(), x=p*(N-1), i=Math.floor(x), f=x-i;
     var a=near(i,-1), b=near(Math.min(N-1,i+1),1);
-    if(a) blit(a,1,Math.max(0,i));
-    if(b && f>0.01) blit(b,Math.min(1,f),Math.min(N-1,i+1));
+    // one paint per animation frame: fill, then frame, then the next frame faded in over it
+    ctx.globalAlpha=1; ctx.fillStyle=BG; ctx.fillRect(0,0,cv.width,cv.height);
+    if(a) blit(a,1);
+    if(b && f>0.01) blit(b,f);
     var cp=pinP(), ranges=[[0.02,0.34],[0.32,0.64],[0.62,0.97]];
     for(var j=0;j<3;j++){
       var lo=ranges[j][0], hi=ranges[j][1], o=0;
@@ -257,14 +249,15 @@
       chs[j].style.opacity=o.toFixed(3);
     }
     if(liftAt(cp)>0.05) kick();
+    need=false;
   }
   function loadFrame(i){
     if(frames[i]) return;
     var im=new Image(); im.decoding='async';
     im.onload=function(){
-      sampleTop(im,i); loaded++; load.style.transform='scaleX('+(loaded/N)+')';
+      loaded++; load.style.transform='scaleX('+(loaded/N)+')';
       if(loaded===N) load.style.opacity=0;
-      draw();
+      need=true; wake();
     };
     im.src='frames/f'+String(i).padStart(3,'0')+'.webp';
     frames[i]=im;
@@ -276,8 +269,14 @@
       (function next(){ if(i>=N) return; loadFrame(i++); setTimeout(next,35); })();
     });
   });
-  var tick=false;
-  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(function(){ tick=false; draw(); }); } },{passive:true});
+  var need=false, painting=false;
+  function paint(ts){
+    if(need){ need=false; draw(); }
+    if(need || running || liftAt(pinP())>0.05){ requestAnimationFrame(paint); }
+    else { painting=false; }
+  }
+  function wake(){ need=true; if(!painting){ painting=true; requestAnimationFrame(paint); } }
+  window.addEventListener('scroll',wake,{passive:true});
   window.addEventListener('resize',function(){ dpr=Math.min(window.devicePixelRatio||1,2); size(); },{passive:true});
   size();
 
