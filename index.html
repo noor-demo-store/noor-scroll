@@ -350,7 +350,8 @@
   setBots('aurora');
   (function botLoop(){
     var m=document.documentElement.scrollHeight-window.innerHeight;
-    placeBots(Math.max(0,Math.min(1,window.scrollY/Math.max(1,m))));
+    var a=activeProduct();
+    placeBots(a.inColl ? a.p : Math.max(0,Math.min(1,window.scrollY/Math.max(1,m))));
     requestAnimationFrame(botLoop);
   })();
   var CAT={aurora:{n:'Aurora',p:56},solaire:{n:'Solaire',p:56},nuit:{n:'Nuit',p:56}}, cart={};
