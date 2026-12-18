@@ -107,7 +107,7 @@
     paintChapters(p);
   }
   function blit(img){
-    var cw=cv.width, ch=cv.height, s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight);
+    var cw=cv.width, ch=cv.height, s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight)*0.93;
     var w=img.naturalWidth*s, h=img.naturalHeight*s;
     ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
   }
@@ -116,10 +116,10 @@
     return Math.max(0,Math.min(1,-r.top/Math.max(1,total)));
   }
   function paintChapters(p){
-    var ranges=[[0.03,0.30],[0.34,0.62],[0.66,0.95]];
+    var ranges=[[0.02,0.34],[0.32,0.64],[0.62,0.97]];
     for(var i=0;i<3;i++){
       var a=ranges[i][0], b=ranges[i][1], o=0;
-      if(p>=a&&p<=b){ var e=Math.min((p-a)/0.06,(b-p)/0.06,1); o=Math.max(0,Math.min(1,e)); }
+      if(p>=a&&p<=b){ var e=Math.min((p-a)/0.05,(b-p)/0.05,1); o=Math.max(0,Math.min(1,e)); }
       chs[i].style.opacity=o.toFixed(3);
     }
   }
