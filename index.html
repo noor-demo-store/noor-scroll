@@ -152,7 +152,7 @@
   <p>50 ml eau de parfum.<br>One bottle, three chapters.</p>
   <div class="btns">
     <a class="btn p" href="#" id="openbag">Open basket</a>
-    <a class="btn" href="https://noor-demo-store.github.io/noor-store/" target="_blank" rel="noopener">See the store</a>
+    <a class="btn" href="#collection" id="toCollection">The collection</a>
   </div>
 </section>
 <button class="bagbar" id="bagbar" hidden><span class="n" id="bagn">0</span><span>Basket</span><span id="bagtot">$0.00</span></button>
@@ -320,6 +320,7 @@
   document.querySelectorAll('.add').forEach(function(b){ b.addEventListener('click',function(){ add(b.dataset.p); }); });
   document.getElementById('navbag').addEventListener('click',function(e){ e.preventDefault(); openBag(); });
   document.getElementById('openbag').addEventListener('click',function(e){ e.preventDefault(); openBag(); });
+  document.getElementById('toCollection').addEventListener('click',function(e){e.preventDefault();closeBag();document.getElementById('collection').scrollIntoView({behavior:'smooth'});});
   document.getElementById('keep').addEventListener('click',function(e){ e.preventDefault(); closeBag(); });
   bag.addEventListener('click',function(e){ if(e.target===bag) closeBag(); });
   rows.addEventListener('click',function(e){
