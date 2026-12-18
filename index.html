@@ -107,9 +107,10 @@
     paintChapters(p);
   }
   function blit(img){
-    var cw=cv.width, ch=cv.height, s=Math.max(cw/img.naturalWidth, ch/img.naturalHeight)*0.93;
+    var cw=cv.width, ch=cv.height;
+    var s=Math.min((ch*0.90)/img.naturalHeight,(cw*0.98)/img.naturalWidth);
     var w=img.naturalWidth*s, h=img.naturalHeight*s;
-    ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
+    ctx.drawImage(img,(cw-w)/2,ch-h-Math.round(ch*0.015),w,h);
   }
   function progress(){
     var r=pin.getBoundingClientRect(), total=pin.offsetHeight-window.innerHeight;
