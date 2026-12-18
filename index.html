@@ -41,7 +41,10 @@
   .products .secsub{margin:12px auto 40px;text-align:center;font-size:10.5px;letter-spacing:.24em;
         text-transform:uppercase;color:var(--dim)}
   .grid{display:grid;gap:34px;max-width:940px;margin:0 auto}
-  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111113}
+  .thumb{position:relative;overflow:hidden}
+  .card img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#111113;filter:saturate(1.12) brightness(.95)}
+  .thumb::after{content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 78% 72% at 50% 46%,rgba(10,10,11,0) 42%,rgba(10,10,11,.55) 78%,rgba(10,10,11,.96) 100%)}
   .card h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:27px;letter-spacing:.12em;margin-top:15px}
   .card .note{margin-top:7px;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);line-height:1.9}
   .card .price{margin-top:9px;font-size:11.5px;letter-spacing:.2em;color:var(--gold)}
@@ -90,21 +93,21 @@
   <p class="secsub">Three eaux de parfum, 50 ml each</p>
   <div class="grid">
     <article class="card">
-      <img src="products/aurora.webp" alt="Aurora, amber eau de parfum" loading="lazy">
+      <div class="thumb"><img src="products/aurora.webp" alt="Aurora, amber eau de parfum" loading="lazy"></div>
       <h3>Aurora</h3>
       <p class="note">Green floral<br>Orange blossom, kiwi, white flowers</p>
       <p class="price">$56.00</p>
       <a class="btn p" href="https://wa.me/201092869837?text=Hello%20NOOR%2C%20I%20would%20like%20to%20order%3A%20Aurora%20%E2%80%94%2050%20ml%20eau%20de%20parfum.%20Total%3A%20%2456.00" target="_blank" rel="noopener">Order Aurora</a>
     </article>
     <article class="card">
-      <img src="products/solaire.webp" alt="Solaire, golden eau de parfum" loading="lazy">
+      <div class="thumb"><img src="products/solaire.webp" alt="Solaire, golden eau de parfum" loading="lazy"></div>
       <h3>Solaire</h3>
       <p class="note">Warm amber<br>Bergamot, jasmine, amber</p>
       <p class="price">$56.00</p>
       <a class="btn" href="https://wa.me/201092869837?text=Hello%20NOOR%2C%20I%20would%20like%20to%20order%3A%20Solaire%20%E2%80%94%2050%20ml%20eau%20de%20parfum.%20Total%3A%20%2456.00" target="_blank" rel="noopener">Order Solaire</a>
     </article>
     <article class="card">
-      <img src="products/nuit.webp" alt="Nuit, deep plum eau de parfum" loading="lazy">
+      <div class="thumb"><img src="products/nuit.webp" alt="Nuit, deep plum eau de parfum" loading="lazy"></div>
       <h3>Nuit</h3>
       <p class="note">Dark rose<br>Pink pepper, rose, oud</p>
       <p class="price">$56.00</p>
