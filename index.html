@@ -327,7 +327,9 @@
       var d=document.createElement('div'); d.className='bot';
       var im=document.createElement('img'); im.src='botanicals/'+b[0]+'.webp'; im.alt=''; im.loading='eager';
       d.appendChild(im); botsEl.appendChild(d);
-      botEls.push({el:d,ang:b[1]*Math.PI/180,rad:b[2],depth:b[3]});
+      var rec={el:d,ang:b[1]*Math.PI/180,rad:b[2],depth:b[3],ar:0.86};
+      im.addEventListener('load',function(){ if(im.naturalWidth&&im.naturalHeight) rec.ar=im.naturalWidth/im.naturalHeight; });
+      botEls.push(rec);
     });
   }
   function placeBots(cp){
@@ -344,11 +346,12 @@
       var w=base*(0.72+b.depth*0.58);
       var x=cx+Math.cos(a)*rx-w/2;
       var y=cy+Math.sin(a)*ry-w*0.4;
-      var bh=w*0.86, sc=0.9+b.depth*0.25;
+      var bh=w/(b.ar||0.86), sc=0.9+b.depth*0.25;   // the picture's real height, not an assumed 0.86
       var bw2=w*sc, bh2=bh*sc, bx=x+w/2-bw2/2, by=y+bh/2-bh2/2;   // what actually gets drawn, after the scale
-      if(bx+bw2>labL && bx<labR && by+bh2>labT && by<labB){
+      var mL=labL-4, mR=labR+4, mT=labT-4, mB=labB+4;
+      if(bx+bw2>mL && bx<mR && by+bh2>mT && by<mB){
         var mid=(labL+labR)/2;
-        x = (x+w/2)<mid ? (labL-bw2-6) : (labR+6);
+        x = (x+w/2)<mid ? (mL-bw2-6) : (mR+6);
       }
       var op=(0.32+b.depth*0.62)*emerge;
       var bl=(1-b.depth)*1.8;
