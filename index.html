@@ -4,36 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NOOR — Aurora</title>
-<meta name="description" content="Aurora, an eau de parfum in three chapters. Scroll to open the bottle.">
+<meta name="description" content="Aurora, an eau de parfum in three chapters.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="bar">
-  <span class="brand">NOOR</span>
-  <a class="order" href="#order">Order</a>
-</header>
-
-<div class="progress"><i id="seg1"></i><i id="seg2"></i><i id="seg3"></i></div>
+<header class="bar"><span class="brand">NOOR</span><a class="order" href="#order">Order</a></header>
+<div class="progress"><i></i><i></i><i></i></div>
 
 <main id="story">
   <div class="sticky">
-    <div class="frame"><div class="stagebox" id="frame"></div></div>
+    <div class="glow"></div>
+    <div class="bottle" id="bottle"><img src="bottle.webp" alt="Aurora eau de parfum, a square glass flacon with a gold ball stopper" width="1200" height="1200"></div>
+    <div class="bots" id="bots">
+      <img class="bot b1" src="kiwi-half.webp" alt="">
+      <img class="bot b2" src="navel-orange.webp" alt="">
+      <img class="bot b3" src="red-strawberry.webp" alt="">
+      <img class="bot b4" src="yellow-lemon.webp" alt="">
+      <img class="bot b5" src="watermelon-slice.webp" alt="">
+    </div>
     <div class="cap">
-      <div class="chapter" id="ch0">
-        <span class="num">I</span>
-        <h1>Top</h1>
-        <p>Orange blossom, lemon peel, a cold green opening.</p>
-      </div>
-      <div class="chapter" id="ch1">
-        <span class="num">II</span>
-        <h2>Heart</h2>
-        <p>Kiwi and wild strawberry, wet and bright.</p>
-      </div>
-      <div class="chapter" id="ch2">
-        <span class="num">III</span>
-        <h3>Base</h3>
-        <p>White flowers over warm musk, left on the skin.</p>
-      </div>
+      <div class="chapter" id="ch0"><span class="num">I</span><h1>Top</h1><p>Orange blossom, lemon peel, a cold green opening.</p></div>
+      <div class="chapter" id="ch1"><span class="num">II</span><h2>Heart</h2><p>Kiwi and wild strawberry, wet and bright.</p></div>
+      <div class="chapter" id="ch2"><span class="num">III</span><h3>Base</h3><p>White flowers over warm musk, left on the skin.</p></div>
     </div>
     <div class="hint" id="hint">Scroll</div>
   </div>
@@ -42,14 +34,13 @@
 <section class="outro" id="order">
   <h2>Aurora</h2>
   <p class="price">50 ml · Eau de parfum</p>
-  <p class="lede">One bottle, three chapters. Scroll up to open it again.</p>
+  <p class="lede">One bottle, three chapters.</p>
   <div class="cta">
     <a class="btn" id="wa" href="#">Order on WhatsApp</a>
     <a class="btn ghost" href="https://noor-demo-store.github.io/noor-store/">See the store</a>
   </div>
-  <p class="fine">Demo. Nothing is charged, and the order opens WhatsApp with the message written for you.</p>
+  <p class="fine">Demo. Nothing is charged. The button opens WhatsApp with the order written out.</p>
 </section>
-
 <script src="app.js"></script>
 </body>
 </html>
