@@ -273,7 +273,6 @@
       chs[j].style.opacity=o.toFixed(3);
     }
     if(liftAt(cp)>0.05) kick();
-    placeBots(pos);
     need=false;
   }
   function loadFrame(i){
@@ -331,13 +330,21 @@
     if(!botEls || !botEls.length) return;
     var vw=window.innerWidth, vh=window.innerHeight;
     var emerge=Math.max(0,Math.min(1,(cp-0.08)/0.16)); emerge=emerge*emerge*(3-2*emerge);
-    var cx=vw*0.5, cy=vh*0.47, base=vh*0.17;
+    var cx=vw*0.5, cy=vh*0.47, base=Math.min(vh*0.17, vw*0.30);
+    // the label on the bottle must never be covered: its box inside the drawn frame
+    var fh=vh*0.84, fw=fh*(480/600), fx0=(vw-fw)/2, fy0=vh-fh;
+    var labL=fx0+fw*0.37, labR=fx0+fw*0.63, labT=fy0+fh*0.54, labB=fy0+fh*0.86;
     botEls.forEach(function(b,i){
       var a=b.ang+cp*1.15+i*0.03;
       var rx=b.rad*vw*0.30*emerge, ry=b.rad*vh*0.24*emerge;
       var w=base*(0.72+b.depth*0.58);
       var x=cx+Math.cos(a)*rx-w/2;
       var y=cy+Math.sin(a)*ry-w*0.4;
+      var bh=w*0.86;
+      if(x+w>labL && x<labR && y+bh>labT && y<labB){
+        var mid=(labL+labR)/2;
+        x = (x+w/2)<mid ? (labL-w-6) : (labR+6);
+      }
       var sc=0.9+b.depth*0.25;
       var op=(0.32+b.depth*0.62)*emerge;
       var bl=(1-b.depth)*1.8;
