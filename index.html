@@ -303,7 +303,7 @@
   var need=false, painting=false;
   function paint(ts){
     if(need){ need=false; draw(); }
-    if(need || running || Math.abs(docP()-pos)>0.0004 || liftAt(pinP())>0.05){ requestAnimationFrame(paint); }
+    requestAnimationFrame(paint);   // keep the loop alive so a product switch is never left half-applied
     else { painting=false; }
   }
   function wake(){ need=true; if(!painting){ painting=true; requestAnimationFrame(paint); } }
