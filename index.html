@@ -256,7 +256,7 @@
       chs[j].style.opacity=o.toFixed(3);
     }
     if(liftAt(cp)>0.05) kick();
-    placeBots(cp);
+    placeBots(pos);
     need=false;
   }
   function loadFrame(i){
@@ -307,7 +307,7 @@
   function placeBots(cp){
     if(!botEls || !botEls.length) return;
     var vw=window.innerWidth, vh=window.innerHeight;
-    var emerge=Math.max(0,Math.min(1,(cp-0.16)/0.30)); emerge=emerge*emerge*(3-2*emerge);
+    var emerge=Math.max(0,Math.min(1,(cp-0.08)/0.16)); emerge=emerge*emerge*(3-2*emerge);
     var cx=vw*0.5, cy=vh*0.46, base=vh*0.20;
     botEls.forEach(function(b,i){
       var a=b.ang+cp*1.9+i*0.05;
